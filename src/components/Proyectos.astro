@@ -1,0 +1,403 @@
+---
+import { PROYECTOS } from '../data/proyectos';
+---
+
+<section class="section proyectos" id="misiones" aria-labelledby="misiones-title">
+  <div class="wrap">
+    <header class="section-header">
+      <p class="hud-kicker">01 // Misiones</p>
+      <h2 class="hud-display section-title" id="misiones-title">
+        <span class="sr-only">Casos de estudio</span>
+        <span aria-hidden="true" data-decode>Casos de estudio</span>
+      </h2>
+      <p class="section-lead">
+        Proyectos construidos con código propio, enfocados en resolver necesidades concretas
+        de comunicación, velocidad y escalabilidad para clientes reales.
+      </p>
+    </header>
+
+    <div class="misiones-list">
+      {
+        PROYECTOS.map((proyecto) => (
+          <article class="mission" data-reveal>
+            <div class="mission__grid">
+              <!-- Columna visual: notebook con cortina lima -->
+              <div class="mission__visual">
+                <div class="mission__target-bar" aria-hidden="true">
+                  <span class="mission__target-badge">
+                    <span class="mission__target-dot" />
+                    OBJETIVO FIJADO // {proyecto.codigo}
+                  </span>
+                  <span class="mission__status">{proyecto.estado}</span>
+                </div>
+
+                <div class="laptop">
+                  <div class="laptop__lid">
+                    <div class="laptop__camera" aria-hidden="true" />
+                    <div class="laptop__screen">
+                      <img
+                        src={proyecto.imagen}
+                        alt={proyecto.imagenAlt}
+                        width={proyecto.imagenAncho}
+                        height={proyecto.imagenAlto}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="laptop__curtain" aria-hidden="true" />
+                    </div>
+                  </div>
+                  <div class="laptop__base" aria-hidden="true">
+                    <div class="laptop__notch" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Columna narrativa: desafío, solución, stack y enlace -->
+              <div class="mission__body">
+                <div class="mission__meta">
+                  <span class="mission__code">{proyecto.codigo}</span>
+                  <span class="mission__rubro">{proyecto.rubro}</span>
+                </div>
+
+                <h3 class="hud-display mission__title">{proyecto.nombre}</h3>
+                <p class="mission__summary">{proyecto.resumen}</p>
+
+                <dl class="mission__details">
+                  <div class="mission__detail">
+                    <dt>Desafío</dt>
+                    <dd>{proyecto.desafio}</dd>
+                  </div>
+                  <div class="mission__detail">
+                    <dt>Solución</dt>
+                    <dd>{proyecto.solucion}</dd>
+                  </div>
+                </dl>
+
+                <div class="mission__stack-block">
+                  <span class="mission__stack-label">Stack aplicado</span>
+                  <ul class="mission__stack" aria-label={`Tecnologías usadas en ${proyecto.nombre}`}>
+                    {proyecto.stack.map((tech) => (
+                      <li class="mission__chip">{tech}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mission__actions">
+                  <a
+                    class="btn btn--primary"
+                    href={proyecto.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {proyecto.urlEtiqueta}
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="square"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .misiones-list {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .mission {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .mission__grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .mission__visual {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .mission__target-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .mission__target-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    background-color: var(--bg);
+    transition:
+      border-color 240ms var(--ease-out),
+      color 240ms var(--ease-out);
+  }
+
+  .mission[data-visible='true'] .mission__target-badge {
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .mission__target-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--muted);
+    transition: background-color 240ms var(--ease-out);
+  }
+
+  .mission[data-visible='true'] .mission__target-dot {
+    background-color: var(--accent);
+    box-shadow: 0 0 8px rgba(212, 255, 58, 0.75);
+  }
+
+  .mission__status {
+    color: var(--muted);
+  }
+
+  /* Mockup de notebook */
+  .laptop {
+    position: relative;
+    outline: none;
+    transform-origin: center center;
+    transition: transform 280ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .laptop {
+      transform: perspective(1200px) rotateY(-4deg) rotateX(1.5deg);
+    }
+
+    .laptop:hover,
+    .mission:focus-within .laptop {
+      transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+    }
+  }
+
+  .laptop__lid {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px 10px 4px 4px;
+    padding: 0.75rem 0.75rem 0.625rem;
+    position: relative;
+  }
+
+  .laptop__camera {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--border-strong);
+    margin: 0 auto 0.5rem;
+  }
+
+  .laptop__screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 10;
+  }
+
+  .laptop__screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Cortina lima que barre la captura al entrar */
+  .laptop__curtain {
+    position: absolute;
+    inset: 0;
+    background-color: var(--accent);
+    transform: translateX(0%);
+    transition: transform 640ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  .mission[data-visible='true'] .laptop__curtain {
+    transform: translateX(102%);
+  }
+
+  .laptop__base {
+    height: 14px;
+    margin-inline: -2%;
+    background: linear-gradient(180deg, #272d28 0%, #161a17 100%);
+    border: 1px solid var(--border-strong);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .laptop__notch {
+    width: 64px;
+    height: 4px;
+    background-color: #0d0f0e;
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* Columna narrativa */
+  .mission__body {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .mission__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .mission__code {
+    padding: 0.25rem 0.5rem;
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+  }
+
+  .mission__rubro {
+    color: var(--muted);
+  }
+
+  .mission__title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    color: var(--ink);
+  }
+
+  .mission__summary {
+    color: var(--ink);
+    opacity: 0.92;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .mission__details {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mission__detail {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .mission__detail dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .mission__detail dd {
+    margin: 0;
+    font-size: 0.9625rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .mission__stack-block {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .mission__stack-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .mission__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mission__chip {
+    padding: 0.35rem 0.7rem;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink);
+  }
+
+  .mission__actions {
+    padding-top: 0.25rem;
+  }
+
+  .mission__actions .btn {
+    width: 100%;
+  }
+
+  @media (min-width: 540px) {
+    .mission__actions .btn {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .mission__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .laptop {
+      transform: none !important;
+    }
+
+    .laptop__curtain {
+      display: none;
+    }
+  }
+</style>

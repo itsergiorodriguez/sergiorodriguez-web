@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <!-- Fondo del navegador -->
+  <rect width="1200" height="750" fill="#0e121c"/>
+  <!-- Barra superior simulada del sitio -->
+  <rect width="1200" height="68" fill="#121826"/>
+  <line x1="0" y1="68" x2="1200" y2="68" stroke="#ffffff" stroke-opacity="0.08"/>
+  <!-- Logo Instituto Orígenes -->
+  <rect x="64" y="20" width="28" height="28" rx="6" fill="#2f5bff"/>
+  <circle cx="78" cy="34" r="6" stroke="#ffffff" stroke-width="2.2"/>
+  <text x="104" y="40" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="16" fill="#f3f5fa">INSTITUTO ORÍGENES</text>
+  <!-- Links nav -->
+  <text x="720" y="39" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="14" fill="#9ba5bd">Propuesta</text>
+  <text x="820" y="39" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="14" fill="#9ba5bd">Programas</text>
+  <text x="926" y="39" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="14" fill="#9ba5bd">Ingreso</text>
+  <rect x="1010" y="18" width="126" height="32" rx="6" fill="#2f5bff"/>
+  <text x="1073" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="13" fill="#ffffff">Consultas</text>
+
+  <!-- Hero del sitio cliente -->
+  <rect x="64" y="120" width="220" height="28" rx="14" fill="#2f5bff" fill-opacity="0.18" stroke="#2f5bff" stroke-opacity="0.45"/>
+  <text x="174" y="139" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="600" font-size="11" letter-spacing="1" fill="#8fb0ff">CIENCIAS PREUNIVERSITARIAS</text>
+
+  <text x="64" y="208" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="48" fill="#f5f7fc">Preparación rigurosa</text>
+  <text x="64" y="264" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="48" fill="#f5f7fc">para el ingreso universitario.</text>
+  <text x="64" y="314" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="18" fill="#9ea8c2">Acompañamiento académico en ciencias exactas para estudiantes</text>
+  <text x="64" y="340" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="18" fill="#9ea8c2">del último año secundario y adultos que retoman su carrera.</text>
+
+  <rect x="64" y="380" width="196" height="46" rx="8" fill="#2f5bff"/>
+  <text x="162" y="408" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="15" fill="#ffffff">Ver programas de estudio</text>
+  <rect x="276" y="380" width="164" height="46" rx="8" stroke="#ffffff" stroke-opacity="0.22" fill="#171e2f"/>
+  <text x="358" y="408" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="15" fill="#dce2f0">Consultar fechas</text>
+
+  <!-- Panel derecho decorativo técnico del cliente -->
+  <rect x="748" y="120" width="388" height="306" rx="12" fill="#141b2b" stroke="#2f5bff" stroke-opacity="0.35"/>
+  <line x1="748" y1="168" x2="1136" y2="168" stroke="#ffffff" stroke-opacity="0.08"/>
+  <circle cx="774" cy="144" r="5" fill="#2f5bff"/>
+  <text x="790" y="149" font-family="ui-monospace, monospace" font-weight="600" font-size="12" fill="#dce2f0">PLAN DE NIVELACIÓN · ÁREAS</text>
+
+  <rect x="772" y="192" width="340" height="58" rx="8" fill="#1b2438"/>
+  <rect x="788" y="208" width="26" height="26" rx="5" fill="#2f5bff" fill-opacity="0.24"/>
+  <text x="801" y="226" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="13" fill="#8fb0ff">01</text>
+  <text x="828" y="218" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="15" fill="#f3f5fa">Matemática y Análisis</text>
+  <text x="828" y="238" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#8d97b2">Base algebraica y resolución aplicada</text>
+
+  <rect x="772" y="264" width="340" height="58" rx="8" fill="#1b2438"/>
+  <rect x="788" y="280" width="26" height="26" rx="5" fill="#2f5bff" fill-opacity="0.24"/>
+  <text x="801" y="298" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="13" fill="#8fb0ff">02</text>
+  <text x="828" y="290" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="15" fill="#f3f5fa">Física y Química</text>
+  <text x="828" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#8d97b2">Comprensión de fenómenos y práctica</text>
+
+  <rect x="772" y="336" width="340" height="58" rx="8" fill="#1b2438"/>
+  <rect x="788" y="352" width="26" height="26" rx="5" fill="#2f5bff" fill-opacity="0.24"/>
+  <text x="801" y="370" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="13" fill="#8fb0ff">03</text>
+  <text x="828" y="362" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="15" fill="#f3f5fa">Biología y Ciencias</text>
+  <text x="828" y="382" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#8d97b2">Metodología de estudio y simulacros</text>
+
+  <!-- Tres columnas inferiores -->
+  <rect x="64" y="484" width="340" height="196" rx="10" fill="#131928" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="88" y="522" font-family="ui-monospace, monospace" font-size="12" fill="#8fb0ff">MODALIDAD</text>
+  <text x="88" y="554" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="20" fill="#f3f5fa">Grupos reducidos</text>
+  <text x="88" y="586" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#9ea8c2">Seguimiento cercano para consolidar</text>
+  <text x="88" y="608" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#9ea8c2">bases antes de rendir el ingreso.</text>
+
+  <rect x="430" y="484" width="340" height="196" rx="10" fill="#131928" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="454" y="522" font-family="ui-monospace, monospace" font-size="12" fill="#8fb0ff">ARQUITECTURA</text>
+  <text x="454" y="554" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="20" fill="#f3f5fa">React + Vite</text>
+  <text x="454" y="586" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#9ea8c2">Interfaz modular pensada para escalar</text>
+  <text x="454" y="608" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#9ea8c2">hacia aula o gestión con base de datos.</text>
+
+  <rect x="796" y="484" width="340" height="196" rx="10" fill="#131928" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="820" y="522" font-family="ui-monospace, monospace" font-size="12" fill="#8fb0ff">DESPLIEGUE</text>
+  <text x="820" y="554" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="20" fill="#f3f5fa">Cloudflare Ready</text>
+  <text x="820" y="586" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#9ea8c2">Carga inmediata en escritorio y móvil</text>
+  <text x="820" y="608" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#9ea8c2">con identidad visual propia.</text>
+</svg>

@@ -1,0 +1,452 @@
+---
+import { SITE, getWhatsappUrl } from '../config';
+import { TECNOLOGIAS_CINTA } from '../data/contenido';
+
+const whatsappHref = getWhatsappUrl();
+const anio = new Date().getFullYear();
+---
+
+<section class="section contacto" id="contacto" aria-labelledby="contacto-title">
+  <!-- Cinta lima en movimiento -->
+  <div class="ticker" data-ticker>
+    <div class="ticker__bar" aria-hidden="true">
+      <div class="ticker__track">
+        <ul class="ticker__group">
+          {TECNOLOGIAS_CINTA.map((tech) => <li>{tech}</li>)}
+        </ul>
+        <ul class="ticker__group">
+          {TECNOLOGIAS_CINTA.map((tech) => <li>{tech}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap ticker__controls">
+      <button
+        type="button"
+        class="ticker__pause"
+        data-ticker-toggle
+        aria-pressed="false"
+      >
+        Pausar cinta
+      </button>
+    </div>
+  </div>
+
+  <div class="wrap contacto__inner">
+    <div class="contacto__head">
+      <p class="hud-kicker">05 // Canal directo</p>
+      <h2 class="hud-display contacto__title" id="contacto-title">
+        <span class="sr-only">Hablemos de tu proyecto</span>
+        <span aria-hidden="true" data-decode>Hablemos de tu proyecto</span>
+      </h2>
+      <p class="section-lead">
+        Contame qué necesitás construir o mejorar. Respondemos con una propuesta clara,
+        alcance definido y presupuesto directo sin intermediarios.
+      </p>
+    </div>
+
+    <div class="contacto__grid">
+      <!-- Canal principal: WhatsApp -->
+      <a
+        class="contact-card contact-card--primary"
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="contact-card__top">
+          <span class="contact-card__tag">CANAL 01 // WHATSAPP</span>
+          <span class="contact-card__arrow" aria-hidden="true">↗</span>
+        </div>
+        <strong class="hud-display contact-card__title">Enviar mensaje directo</strong>
+        <p class="contact-card__desc">
+          Abre WhatsApp con un mensaje inicial precargado para coordinar una charla breve.
+        </p>
+      </a>
+
+      <!-- Canal 2: Email + copiar -->
+      <div class="contact-card">
+        <div class="contact-card__top">
+          <span class="contact-card__tag">CANAL 02 // EMAIL</span>
+          <button
+            type="button"
+            class="contact-card__copy"
+            data-copy-email={SITE.email}
+          >
+            Copiar email
+          </button>
+        </div>
+        <a class="contact-card__title contact-card__link" href={`mailto:${SITE.email}`}>
+          {SITE.email}
+        </a>
+        <p class="contact-card__desc">
+          Ideal si querés adjuntar documentación, referencias o un pliego técnico.
+        </p>
+        <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+      </div>
+
+      {
+        SITE.linkedin && (
+          <a
+            class="contact-card"
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="contact-card__top">
+              <span class="contact-card__tag">CANAL 03 // LINKEDIN</span>
+              <span class="contact-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <strong class="hud-display contact-card__title">Perfil profesional</strong>
+            <p class="contact-card__desc">Historial laboral y contacto corporativo.</p>
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <span class="footer__mark" aria-hidden="true">{SITE.iniciales}</span>
+        <span>{SITE.nombrePublico} · {SITE.rol}</span>
+      </div>
+      <div class="footer__meta">
+        <span>{SITE.ciudad}</span>
+        <span aria-hidden="true">//</span>
+        <span>{anio}</span>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<script is:inline>
+  (() => {
+    // 1. Control de pausa para la cinta de tecnologías
+    const ticker = document.querySelector('[data-ticker]');
+    const toggleBtn = document.querySelector('[data-ticker-toggle]');
+
+    if (ticker && toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const paused = ticker.getAttribute('data-paused') === 'true';
+        const next = !paused;
+        ticker.setAttribute('data-paused', next ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        toggleBtn.textContent = next ? 'Reanudar cinta' : 'Pausar cinta';
+      });
+    }
+
+    // 2. Copiar email con feedback inmediato
+    const copyBtn = document.querySelector('[data-copy-email]');
+    const copyStatus = document.querySelector('[data-copy-status]');
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-copy-email') || '';
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = 'Email copiado';
+          if (copyStatus) copyStatus.textContent = `Dirección ${email} copiada al portapapeles.`;
+          window.setTimeout(() => {
+            copyBtn.textContent = 'Copiar email';
+          }, 2200);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    }
+  })();
+</script>
+
+<style>
+  .contacto {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Cinta lima */
+  .ticker {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ticker__bar {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    overflow: hidden;
+    padding-block: 0.875rem;
+  }
+
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 26s linear infinite;
+  }
+
+  .ticker[data-paused='true'] .ticker__track {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ticker__bar:hover .ticker__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes ticker-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .ticker__group {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-right: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ticker__group li {
+    display: inline-flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .ticker__group li::after {
+    content: '//';
+    opacity: 0.45;
+  }
+
+  .ticker__controls {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.75rem;
+  }
+
+  .ticker__pause {
+    padding: 0.35rem 0.75rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
+  }
+
+  .ticker__pause:active {
+    transform: scale(0.97);
+  }
+
+  .contacto__inner {
+    padding-block: clamp(4rem, 7vw, 6rem);
+    display: grid;
+    gap: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  .contacto__head {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .contacto__title {
+    font-size: clamp(2.125rem, 6vw, 5.15rem);
+    line-height: 0.96;
+    color: var(--ink);
+    max-width: 14ch;
+  }
+
+  .contacto__grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    transition:
+      transform 180ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      background-color 180ms var(--ease-out);
+  }
+
+  a.contact-card:active {
+    transform: scale(0.985);
+  }
+
+  .contact-card--primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .contact-card--primary .contact-card__tag,
+  .contact-card--primary .contact-card__desc {
+    color: var(--accent-ink);
+    opacity: 0.85;
+  }
+
+  .contact-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .contact-card__arrow {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .contact-card__copy {
+    padding: 0.3rem 0.6rem;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
+  }
+
+  .contact-card__copy:active {
+    transform: scale(0.97);
+  }
+
+  .contact-card__title {
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    word-break: break-word;
+  }
+
+  .contact-card__link {
+    font-family: var(--font-mono);
+    font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-border);
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-card__desc {
+    font-size: 0.925rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-block: 1.75rem;
+    background-color: var(--surface);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .footer__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--ink);
+  }
+
+  .footer__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .footer__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ticker__pause:hover {
+      border-color: var(--accent-border);
+      color: var(--ink);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+    }
+
+    .contact-card--primary:hover {
+      background-color: #e2ff70;
+      border-color: #e2ff70;
+    }
+
+    .contact-card__copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .contacto__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__track {
+      animation: none !important;
+      flex-wrap: wrap;
+    }
+
+    .ticker__group:nth-child(2),
+    .ticker__controls {
+      display: none;
+    }
+
+    .ticker__group {
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      white-space: normal;
+    }
+  }
+</style>

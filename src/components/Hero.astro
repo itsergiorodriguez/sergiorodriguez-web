@@ -1,0 +1,559 @@
+---
+import { getWhatsappUrl } from '../config';
+
+const whatsappHref = getWhatsappUrl();
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <!-- Terreno 3D en Canvas 2D y línea de escaneo -->
+  <div class="hero__stage" aria-hidden="true">
+    <canvas class="hero__canvas" data-hero-terrain></canvas>
+    <div class="hero__vignette"></div>
+    <div class="hero__scanline"></div>
+  </div>
+
+  <div class="wrap hero__wrap">
+    <!-- Barra de telemetría superior del visor -->
+    <div class="hero__hud-bar" aria-hidden="true">
+      <span class="hero__status">
+        <span class="hero__dot"></span>
+        SISTEMA OPERATIVO // VILLA MERCEDES, SL
+      </span>
+      <span class="hero__coords" data-hero-coords>AZM 00.0° · ELV +14.0°</span>
+      <time class="hero__clock" data-hero-clock>--:--:--</time>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__main">
+        <p class="hud-kicker">Desarrollo web a medida · Villa Mercedes</p>
+
+        <h1 class="hud-display hero__title" id="hero-title">
+          <span class="hero__line-solid">Tu página web,</span>
+          <span><span class="hero__line-outline">calibrada</span> como</span>
+          <span class="hero__line-solid">una máquina.</span>
+        </h1>
+
+        <p class="hero__lead">
+          Rápida, sólida y pensada para que tus clientes te encuentren y te escriban.
+          La diseño y la programo con el mismo cuidado con el que mantengo una planta industrial.
+        </p>
+
+        <div class="hero__actions">
+          <a
+            class="btn btn--primary"
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escribime por WhatsApp
+          </a>
+          <a class="btn btn--secondary" href="#misiones">Ver proyectos</a>
+        </div>
+      </div>
+
+      <!-- Consola compacta de arranque y retícula -->
+      <aside class="hero__console" aria-label="Resumen técnico de disponibilidad">
+        <div class="hero__console-head">
+          <span class="hero__console-tag">LOG // INICIALIZACIÓN</span>
+          <span class="hero__reticle" aria-hidden="true">
+            <span></span>
+          </span>
+        </div>
+
+        <ul class="hero__boot" data-hero-boot>
+          <li data-boot-line="[OK] OPERADOR: SERGIO M. RODRÍGUEZ">
+            [OK] OPERADOR: SERGIO M. RODRÍGUEZ
+          </li>
+          <li data-boot-line="[OK] BASE: +20 AÑOS ELECTROMECÁNICA + HENRY">
+            [OK] BASE: +20 AÑOS ELECTROMECÁNICA + HENRY
+          </li>
+          <li data-boot-line="[OK] STACK: ASTRO · REACT · NODE · POSTGRESQL">
+            [OK] STACK: ASTRO · REACT · NODE · POSTGRESQL
+          </li>
+          <li data-boot-line="[OK] CANAL: DISPONIBLE PARA NUEVOS PROYECTOS">
+            [OK] CANAL: DISPONIBLE PARA NUEVOS PROYECTOS
+          </li>
+        </ul>
+
+        <div class="hero__console-foot">
+          <span>DESPLIEGUE: CLOUDFLARE / VERCEL</span>
+          <span>LATENCIA: ESTÁTICA</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // 1. Reloj HUD en tiempo real
+    const clockEl = document.querySelector('[data-hero-clock]');
+    const updateClock = () => {
+      if (!clockEl) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      clockEl.textContent = `${hh}:${mm}:${ss}`;
+    };
+    updateClock();
+    const clockInterval = window.setInterval(updateClock, 1000);
+
+    // 2. Registro de arranque tipeado (instantáneo con reduced motion)
+    const bootList = document.querySelector('[data-hero-boot]');
+    if (bootList && !reduceMotion) {
+      const items = Array.from(bootList.querySelectorAll('li'));
+      items.forEach((li) => {
+        li.textContent = '';
+      });
+
+      let lineIndex = 0;
+      const typeNextLine = () => {
+        if (lineIndex >= items.length) return;
+        const li = items[lineIndex];
+        const full = li.getAttribute('data-boot-line') || '';
+        let charIndex = 0;
+        const timer = window.setInterval(() => {
+          charIndex += 2;
+          li.textContent = full.slice(0, charIndex);
+          if (charIndex >= full.length) {
+            window.clearInterval(timer);
+            lineIndex += 1;
+            window.setTimeout(typeNextLine, 70);
+          }
+        }, 16);
+      };
+      window.setTimeout(typeNextLine, 120);
+    }
+
+    // 3. Terreno 3D de malla en Canvas 2D con IntersectionObserver y límite 2x DPR
+    const canvas = document.querySelector('[data-hero-terrain]');
+    const coordsEl = document.querySelector('[data-hero-coords]');
+    const heroEl = document.getElementById('inicio');
+    if (!canvas || !heroEl) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let offsetZ = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let currentTiltX = 0;
+    let currentTiltY = 0;
+    let inView = true;
+    let rafId = 0;
+
+    const resize = () => {
+      const rect = heroEl.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(rect.width, 320);
+      height = Math.max(rect.height, 480);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const elevation = (x, z) => {
+      const ridge1 = Math.sin(x * 0.24) * Math.cos(z * 0.22) * 28;
+      const ridge2 = Math.sin((x + z) * 0.14) * 16;
+      const valley = Math.exp(-(x * x) * 0.025) * 18;
+      return ridge1 + ridge2 - valley;
+    };
+
+    const drawFrame = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      const cols = width < 640 ? 18 : 28;
+      const rows = width < 640 ? 16 : 22;
+      const spacingX = width < 640 ? 48 : 54;
+      const spacingZ = 34;
+      const fov = 340;
+      const horizonY = height * (width < 640 ? 0.56 : 0.44) + currentTiltY * 26;
+      const centerX = width * (width < 640 ? 0.5 : 0.58) + currentTiltX * 42;
+      const camHeight = 128 + currentTiltY * 18;
+
+      const points = [];
+      const zShift = offsetZ % spacingZ;
+
+      for (let r = 0; r < rows; r += 1) {
+        const rowPts = [];
+        const worldZ = (r + 1) * spacingZ - zShift + 40;
+        const gridZ = r + Math.floor(offsetZ / spacingZ);
+
+        for (let c = 0; c < cols; c += 1) {
+          const gridX = c - cols / 2;
+          const worldX = gridX * spacingX;
+          const h = elevation(gridX, gridZ);
+          const scale = fov / (fov + worldZ);
+          const sx = centerX + (worldX + currentTiltX * worldZ * 0.12) * scale;
+          const sy = horizonY + (camHeight - h) * scale;
+          rowPts.push({ x: sx, y: sy, depth: r / rows });
+        }
+        points.push(rowPts);
+      }
+
+      // Líneas longitudinales y transversales del terreno
+      for (let r = 0; r < rows - 1; r += 1) {
+        const depthAlpha = Math.max(0.08, (1 - r / rows) * 0.52);
+        ctx.strokeStyle =
+          r < 5
+            ? `rgba(212, 255, 58, ${depthAlpha * 0.85})`
+            : `rgba(238, 241, 234, ${depthAlpha * 0.55})`;
+        ctx.lineWidth = r < 5 ? 1.25 : 0.9;
+
+        ctx.beginPath();
+        for (let c = 0; c < cols; c += 1) {
+          const p = points[r][c];
+          if (c === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'rgba(212, 255, 58, 0.22)';
+      ctx.lineWidth = 0.85;
+      for (let c = 0; c < cols; c += 1) {
+        ctx.beginPath();
+        for (let r = 0; r < rows; r += 1) {
+          const p = points[r][c];
+          if (r === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+    };
+
+    const tick = () => {
+      if (!inView || document.hidden || reduceMotion) {
+        rafId = 0;
+        return;
+      }
+      offsetZ += 0.42;
+      currentTiltX += (targetTiltX - currentTiltX) * 0.06;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.06;
+      drawFrame();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (!reduceMotion && !rafId && inView && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    resize();
+    drawFrame();
+    startLoop();
+
+    window.addEventListener('resize', () => {
+      resize();
+      drawFrame();
+    });
+
+    if (finePointer && !reduceMotion) {
+      heroEl.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = heroEl.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          targetTiltX = nx;
+          targetTiltY = ny;
+          if (coordsEl) {
+            const azm = (nx * 18).toFixed(1);
+            const elv = (14 - ny * 8).toFixed(1);
+            coordsEl.textContent = `AZM ${Number(azm) >= 0 ? '+' : ''}${azm}° · ELV +${elv}°`;
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting);
+          if (inView) startLoop();
+        },
+        { threshold: 0.05 }
+      );
+      obs.observe(heroEl);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        startLoop();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      window.clearInterval(clockInterval);
+    });
+  })();
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: stretch;
+    padding-top: calc(var(--nav-h) + clamp(1.75rem, 4vh, 3.25rem));
+    padding-bottom: clamp(2.5rem, 5vh, 4rem);
+    overflow: hidden;
+    background-color: var(--bg);
+  }
+
+  .hero__stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+  }
+
+  .hero__vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(13, 15, 14, 0.9) 0%, rgba(13, 15, 14, 0.65) 52%, rgba(13, 15, 14, 0.25) 100%),
+      linear-gradient(180deg, rgba(13, 15, 14, 0.45) 0%, transparent 28%, rgba(13, 15, 14, 0.9) 100%);
+  }
+
+  .hero__scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 255, 58, 0.35), transparent);
+    opacity: 0.28;
+    animation: hero-scan 8s linear infinite;
+  }
+
+  @keyframes hero-scan {
+    0% {
+      transform: translateY(-10vh);
+    }
+    100% {
+      transform: translateY(105vh);
+    }
+  }
+
+  .hero__wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .hero__hud-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: clamp(0.6875rem, 2.5vw, 0.75rem);
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+  }
+
+  .hero__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    box-shadow: 0 0 10px rgba(212, 255, 58, 0.7);
+  }
+
+  .hero__coords {
+    display: none;
+  }
+
+  .hero__clock {
+    color: var(--accent);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: end;
+    margin-block: auto;
+  }
+
+  .hero__main {
+    display: grid;
+    gap: 1.375rem;
+    max-width: 720px;
+  }
+
+  .hero__title {
+    display: grid;
+    gap: 0.08em;
+    font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+  }
+
+  .hero__line-solid {
+    color: var(--ink);
+  }
+
+  .hero__line-outline {
+    color: var(--accent);
+  }
+
+  @supports (-webkit-text-stroke: 1px #d4ff3a) {
+    .hero__line-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--accent);
+    }
+  }
+
+  @media (min-width: 768px) {
+    @supports (-webkit-text-stroke: 1px #d4ff3a) {
+      .hero__line-outline {
+        -webkit-text-stroke: 2px var(--accent);
+      }
+    }
+  }
+
+  .hero__lead {
+    max-width: 54ch;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    color: var(--ink);
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    padding-top: 0.25rem;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  /* Consola HUD */
+  .hero__console {
+    background-color: rgba(20, 23, 21, 0.9);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: grid;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .hero__console-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero__console-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .hero__reticle {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--accent-border);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+
+  .hero__reticle span {
+    width: 4px;
+    height: 4px;
+    background-color: var(--accent);
+    border-radius: 50%;
+  }
+
+  .hero__boot {
+    display: grid;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--ink);
+    min-height: 5.5rem;
+  }
+
+  .hero__console-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 540px) {
+    .hero__actions .btn {
+      width: auto;
+    }
+
+    .hero__coords {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+      align-items: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scanline {
+      display: none;
+    }
+  }
+</style>

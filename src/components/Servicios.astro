@@ -1,0 +1,216 @@
+---
+import { getWhatsappUrl } from '../config';
+
+// Tarjetas de servicios: editá los textos acá.
+const MODULOS = [
+  {
+    codigo: 'MOD-A',
+    titulo: 'Web personal',
+    descripcion:
+      'Para presentarte vos, tu oficio o tu emprendimiento con una imagen propia. Adaptada a celulares y preparada para aparecer en Google.',
+    items: ['Diseño a medida', 'Dominio propio', 'Carga ultrarrápida'],
+  },
+  {
+    codigo: 'MOD-B',
+    titulo: 'Web administrable',
+    descripcion:
+      'Vos cargás novedades, cursos, productos o precios desde un panel simple, sin depender de nadie para cada cambio.',
+    items: ['Panel de gestión', 'Usuarios y permisos', 'Actualizaciones al instante'],
+  },
+  {
+    codigo: 'MOD-C',
+    titulo: 'Sistema a medida',
+    descripcion:
+      'Turnos, inscripciones, stock o reportes: si tu idea necesita más que una web, contame y vemos juntos cómo resolverla.',
+    items: ['Base de datos', 'Usuarios y permisos', 'Reportes y exportación'],
+    consulta: 'Hola Sergio, quiero consultarte por un sistema a medida para mi negocio.',
+  },
+];
+---
+
+<section class="section servicios" id="modulos" aria-labelledby="modulos-title">
+  <div class="wrap">
+    <header class="section-header">
+      <p class="hud-kicker">02 // Módulos</p>
+      <h2 class="hud-display section-title" id="modulos-title">
+        <span class="sr-only">Servicios disponibles</span>
+        <span aria-hidden="true" data-decode>Servicios disponibles</span>
+      </h2>
+      <p class="section-lead">
+        Como desarrollador full stack me ocupo de todo: lo que ve tu cliente y la lógica
+        que funciona por detrás.
+      </p>
+    </header>
+
+    <div class="mods">
+      {
+        MODULOS.map((m) => (
+          <article class="mod">
+            <div class="mod__top">
+              <span>{m.codigo}</span>
+              <span class="mod__led" aria-hidden="true" />
+            </div>
+            <h3 class="hud-display mod__title">{m.titulo}</h3>
+            <p class="mod__desc">{m.descripcion}</p>
+            <ul class="mod__list">
+              {m.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            {m.consulta && (
+              <a
+                class="mod__ask"
+                href={getWhatsappUrl(m.consulta)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Consultá tu proyecto <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .mods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.125rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .mod {
+    position: relative;
+    padding: 1.75rem;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    transition:
+      border-color 250ms var(--ease-out),
+      transform 250ms var(--ease-out);
+  }
+
+  /* Esquinas tipo visor: arriba a la izquierda y abajo a la derecha */
+  .mod::before,
+  .mod::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-strong);
+    pointer-events: none;
+    transition:
+      width 300ms var(--ease-out),
+      height 300ms var(--ease-out),
+      border-color 300ms var(--ease-out);
+  }
+
+  .mod::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .mod::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  .mod__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 500 0.8125rem/1 var(--font-mono);
+    color: var(--muted);
+  }
+
+  .mod__led {
+    width: 10px;
+    height: 10px;
+    background-color: var(--border-strong);
+    transition:
+      background-color 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
+  }
+
+  .mod__title {
+    margin: 2.5rem 0 0.875rem;
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  }
+
+  .mod__desc {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .mod__list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .mod__list li {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font: 400 0.875rem/1 var(--font-mono);
+    color: var(--ink);
+  }
+
+  .mod__list li::before {
+    content: '+';
+    color: var(--accent);
+  }
+
+  .mod__ask {
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.625rem 0;
+    font: 500 0.875rem/1 var(--font-mono);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .mod__ask span {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .mod:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+    }
+
+    .mod:hover::before,
+    .mod:hover::after {
+      width: 44px;
+      height: 44px;
+      border-color: var(--accent);
+    }
+
+    .mod:hover .mod__led {
+      background-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .mod__ask:hover span {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mod,
+    .mod::before,
+    .mod::after {
+      transition: none;
+    }
+  }
+</style>

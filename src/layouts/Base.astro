@@ -1,0 +1,409 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import { SITE } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE.titulo, description = SITE.descripcion } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_AR" />
+    <meta name="theme-color" content="#0d0f0e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <slot />
+
+    <script is:inline>
+      (() => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.documentElement.dataset.motion = reduceMotion ? 'reduce' : 'full';
+
+        // 1. Decodificación de títulos de sección al entrar en viewport
+        const decodeTargets = Array.from(document.querySelectorAll('[data-decode]'));
+        const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#_-';
+
+        const runDecode = (el) => {
+          if (el.dataset.decoded === '1') return;
+          el.dataset.decoded = '1';
+          const original = el.dataset.text || el.textContent || '';
+          el.dataset.text = original;
+
+          if (reduceMotion || !original.trim()) {
+            el.textContent = original;
+            return;
+          }
+
+          const duration = 480;
+          const start = performance.now();
+
+          const frame = (now) => {
+            const raw = Math.min((now - start) / duration, 1);
+            // Ease-out cúbica para resolución rápida al inicio y asentamiento preciso
+            const progress = 1 - Math.pow(1 - raw, 3);
+            const settled = Math.floor(progress * original.length);
+
+            let out = '';
+            for (let i = 0; i < original.length; i += 1) {
+              const ch = original[i];
+              if (ch === ' ' || ch === '\n') {
+                out += ch;
+              } else if (i < settled) {
+                out += ch;
+              } else {
+                const idx = Math.floor((now * 0.045 + i * 7) % glyphs.length);
+                out += glyphs[idx];
+              }
+            }
+            el.textContent = out;
+
+            if (raw < 1) {
+              requestAnimationFrame(frame);
+            } else {
+              el.textContent = original;
+            }
+          };
+
+          requestAnimationFrame(frame);
+        };
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          decodeTargets.forEach(runDecode);
+        } else {
+          const checkPassedDecode = () => {
+            const limitY = window.innerHeight || 800;
+            decodeTargets.forEach((el) => {
+              if (el.dataset.decoded === '1') return;
+              if (el.getBoundingClientRect().top <= limitY) runDecode(el);
+            });
+          };
+          const decodeObserver = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  runDecode(entry.target);
+                  obs.unobserve(entry.target);
+                }
+              });
+              checkPassedDecode();
+            },
+            { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
+          );
+          decodeTargets.forEach((el) => decodeObserver.observe(el));
+        }
+
+        // 2. Observador de activación para elementos con entrada por viewport
+        const revealTargets = Array.from(document.querySelectorAll('[data-reveal]'));
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          revealTargets.forEach((el) => el.setAttribute('data-visible', 'true'));
+        } else {
+          const checkPassedReveal = () => {
+            const limitY = window.innerHeight || 800;
+            revealTargets.forEach((el) => {
+              if (el.getAttribute('data-visible') === 'true') return;
+              if (el.getBoundingClientRect().top <= limitY) {
+                el.setAttribute('data-visible', 'true');
+              }
+            });
+          };
+          const revealObserver = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.setAttribute('data-visible', 'true');
+                  obs.unobserve(entry.target);
+                }
+              });
+              checkPassedReveal();
+            },
+            { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
+          );
+          revealTargets.forEach((el) => revealObserver.observe(el));
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    /* Paleta HUD de comando sobrio */
+    --bg: #0d0f0e;
+    --surface: #141715;
+    --surface-elevated: #1a1e1b;
+    --ink: #eef1ea;
+    --muted: #8d958e;
+    --accent: #d4ff3a;
+    --accent-ink: #0d0f0e;
+
+    --border: rgba(238, 241, 234, 0.1);
+    --border-strong: rgba(238, 241, 234, 0.2);
+    --accent-soft: rgba(212, 255, 58, 0.11);
+    --accent-border: rgba(212, 255, 58, 0.38);
+
+    /* Tipografías locales vía Fontsource */
+    --font-display: 'Archivo Variable', system-ui, -apple-system, sans-serif;
+    --font-body: 'Archivo Variable', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Curvas y tiempos (Emil Kowalski) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    /* Ritmo y medidas */
+    --nav-h: 72px;
+    --container: 1200px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --radius-sm: 4px;
+    --radius-md: 6px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  img,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+
+  /* Foco visible accesible en verde lima */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Skip link accesible */
+  .skip-link {
+    position: fixed;
+    top: -120px;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.75rem 1.125rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    transition: top 160ms var(--ease-out);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Solo lectores de pantalla */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Contenedor maestro con bordes alineados en toda la página */
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    position: relative;
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+    scroll-margin-top: var(--nav-h);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Tipografía de comando */
+  .hud-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 125;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  .hud-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hud-kicker::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .section-header {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    color: var(--ink);
+  }
+
+  .section-lead {
+    max-width: 60ch;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Sistema único de botones (primario y secundario) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 46px;
+    padding: 0.75rem 1.375rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn--primary {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .btn--secondary {
+    background-color: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn--primary:hover {
+      background-color: #e2ff70;
+      border-color: #e2ff70;
+      transform: translateY(-1px);
+    }
+
+    .btn--secondary:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+  }
+
+  /* Respeta reduced motion en toda la interfaz */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>

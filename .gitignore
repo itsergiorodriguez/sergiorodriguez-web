@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+
+# Archivos personales y copias viejas (no se suben a GitHub)
+*.zip
+*.docx
+*.anterior.astro.txt
+sergio-portfolio/
