@@ -18,7 +18,7 @@ export const SITE = {
     'Hola Sergio, vi tu portfolio y quiero consultarte por un desarrollo web.',
   email: 'it.sergiorodriguez@gmail.com',
   linkedin: '', // TODO: agregar URL de LinkedIn si querés mostrar el enlace
-  dominio: 'https://sergiorodriguez-web.pages.dev', // TODO: reemplazar por dominio final en Cloudflare Pages
+  dominio: 'https://sergiorodriguez-web.it-sergiorodriguez.workers.dev', // TODO: reemplazar por dominio final en Cloudflare Pages
 } as const;
 
 export function getWhatsappUrl(mensajePersonalizado?: string): string {

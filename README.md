@@ -13,9 +13,9 @@ a negocios, profesionales y emprendedores.
 
 [![Astro](https://img.shields.io/badge/Astro-7.5-0d0f0e?style=for-the-badge&logo=astro&logoColor=d4ff3a)](https://astro.build)
 [![Node](https://img.shields.io/badge/Node.js-22+-0d0f0e?style=for-the-badge&logo=nodedotjs&logoColor=d4ff3a)](https://nodejs.org)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-0d0f0e?style=for-the-badge&logo=cloudflarepages&logoColor=d4ff3a)](https://pages.cloudflare.com)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Workers-0d0f0e?style=for-the-badge&logo=cloudflareworkers&logoColor=d4ff3a)](https://workers.cloudflare.com)
 
-[**Ver el sitio →**](https://sergiorodriguez-web.pages.dev)
+[**Ver el sitio →**](https://sergiorodriguez-web.it-sergiorodriguez.workers.dev)
 
 </div>
 
@@ -68,10 +68,16 @@ public/
 
 ## Publicación
 
-El sitio se publica solo en **Cloudflare Pages** cada vez que se sube un cambio a la rama `main`.
+El sitio se publica solo en **Cloudflare Workers** cada vez que se sube un cambio a la rama `main`.
+La configuración está en `wrangler.jsonc`, que publica la carpeta `dist/` como sitio estático.
 
 | Ajuste | Valor |
 | --- | --- |
+| Comando de build | `npm run build` |
+| Comando de deploy | `npx wrangler deploy` |
+| Carpeta publicada | `dist` |
+
+--- | --- |
 | Framework | Astro |
 | Comando de build | `npm run build` |
 | Carpeta de salida | `dist` |
