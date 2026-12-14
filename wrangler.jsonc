@@ -1,0 +1,8 @@
+// Configuración de Cloudflare: publica la carpeta dist/ como sitio estático.
+{
+  "name": "sergiorodriguez-web",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  }
+}
