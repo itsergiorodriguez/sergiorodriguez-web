@@ -114,15 +114,15 @@ export const TRAYECTORIA: EtapaTrayectoria[] = [
     periodo: '+20 años en industria',
     titulo: 'Técnico electromecánico',
     descripcion:
-      'Más de dos décadas diagnosticando fallas reales en planta, tableros eléctricos, automatización y mantenimiento crítico. Ahí aprendí a buscar la causa raíz antes de tocar una pieza y a construir soluciones que aguanten el uso diario.',
+      'Más de dos décadas en mantenimiento electromecánico de máquinas e instalaciones industriales, donde cada equipo tiene que seguir funcionando. Ahí aprendí a buscar la causa raíz antes de tocar una pieza y a construir soluciones que aguanten el uso diario.',
     estado: 'BASE PROBADA',
   },
   {
     codigo: 'LOG-02',
     periodo: 'Transición técnica',
-    titulo: 'De los tableros al código',
+    titulo: 'De las máquinas al código',
     descripcion:
-      'Trabajando entre sistemas de control, sensores y herramientas digitales nació la curiosidad por entender qué pasaba del lado del software. Empecé a automatizar tareas y a estudiar programación hasta convertir esa pasión en oficio.',
+      'Entre máquinas, registros de turno y planillas de mantenimiento nació mi curiosidad por la informática. Empecé a crear mis propias herramientas digitales para el trabajo y a estudiar programación hasta convertir esa pasión en oficio.',
     estado: 'CONVERGENCIA',
   },
   {
@@ -130,7 +130,7 @@ export const TRAYECTORIA: EtapaTrayectoria[] = [
     periodo: 'Formación Full Stack',
     titulo: 'Egresado de Henry',
     descripcion:
-      'Consolidé esa base lógica como Full Stack Developer en Henry, integrando interfaces modernas, servidores, bases de datos y despliegues en la nube. Hoy aplico el mismo rigor técnico de la ingeniería de planta a cada sitio y sistema web.',
+      'Consolidé esa base lógica como Full Stack Developer en Henry, integrando interfaces modernas, servidores, bases de datos y despliegues en la nube. Hoy aplico el mismo rigor del mantenimiento industrial a cada sitio y sistema web.',
     estado: 'OPERATIVO',
   },
 ];
