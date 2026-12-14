@@ -67,35 +67,35 @@ export interface PasoProceso {
 export const PROCESO: PasoProceso[] = [
   {
     numero: '01',
-    codigo: 'SEQ-01',
+    codigo: 'PASO 1',
     titulo: 'Relevamiento',
     descripcion:
-      'Conversamos sobre el objetivo comercial, quién va a usar el sitio y qué información real hace falta mostrar. Definimos alcance, plazos y presupuesto antes de escribir código.',
-    entregable: 'Propuesta técnica y mapa de secciones',
+      'Charlamos sobre tu negocio, quién va a usar la página y qué necesitás mostrar. Te paso una propuesta con alcance, plazos y presupuesto antes de escribir una línea de código.',
+    entregable: 'Propuesta y presupuesto',
   },
   {
     numero: '02',
-    codigo: 'SEQ-02',
+    codigo: 'PASO 2',
     titulo: 'Diseño',
     descripcion:
-      'Estructuramos la jerarquía visual, la navegación y la versión móvil primero. Validás cómo se ve y cómo se lee el sitio antes de pasar a la programación completa.',
-    entregable: 'Estructura visual y prototipo navegable',
+      'Armo el diseño pensando primero en el celular. Vos ves cómo va a quedar y lo aprobás antes de que empiece a programar.',
+    entregable: 'Diseño para aprobar',
   },
   {
     numero: '03',
-    codigo: 'SEQ-03',
+    codigo: 'PASO 3',
     titulo: 'Desarrollo',
     descripcion:
-      'Programación limpia en frontend y backend con foco en accesibilidad, rendimiento y código mantenible. Vas siguiendo avances reales en un enlace de prueba.',
-    entregable: 'Versión funcional en entorno de pruebas',
+      'Programo la página con código limpio, rápido y fácil de mantener. Te comparto un enlace de prueba para que veas los avances en tiempo real.',
+    entregable: 'Enlace de prueba',
   },
   {
     numero: '04',
-    codigo: 'SEQ-04',
+    codigo: 'PASO 4',
     titulo: 'Lanzamiento',
     descripcion:
-      'Configuración de dominio, HTTPS, pruebas finales en escritorio y celular, y puesta en producción. Queda documentado cómo operar y escalar el proyecto.',
-    entregable: 'Sitio publicado y guía de uso',
+      'Conecto tu dominio, hago las pruebas finales en computadora y celular, y la publico. Te explico cómo usarla y quedo disponible para lo que necesites.',
+    entregable: 'Página publicada',
   },
 ];
 
@@ -110,28 +110,28 @@ export interface EtapaTrayectoria {
 // Orden narrativo: 1) +20 años técnico electromecánico, 2) pasión por la informática, 3) Full Stack en Henry
 export const TRAYECTORIA: EtapaTrayectoria[] = [
   {
-    codigo: 'LOG-01',
+    codigo: 'ETAPA 1',
     periodo: '+20 años en industria',
     titulo: 'Técnico electromecánico',
     descripcion:
       'Más de dos décadas en mantenimiento electromecánico de máquinas e instalaciones industriales, donde cada equipo tiene que seguir funcionando. Ahí aprendí a buscar la causa raíz antes de tocar una pieza y a construir soluciones que aguanten el uso diario.',
-    estado: 'BASE PROBADA',
+    estado: 'EXPERIENCIA',
   },
   {
-    codigo: 'LOG-02',
+    codigo: 'ETAPA 2',
     periodo: 'Transición técnica',
     titulo: 'De las máquinas al código',
     descripcion:
       'Entre máquinas, registros de turno y planillas de mantenimiento nació mi curiosidad por la informática. Empecé a crear mis propias herramientas digitales para el trabajo y a estudiar programación hasta convertir esa pasión en oficio.',
-    estado: 'CONVERGENCIA',
+    estado: 'TRANSICIÓN',
   },
   {
-    codigo: 'LOG-03',
+    codigo: 'ETAPA 3',
     periodo: 'Formación Full Stack',
     titulo: 'Egresado de Henry',
     descripcion:
       'Consolidé esa base lógica como Full Stack Developer en Henry, integrando interfaces modernas, servidores, bases de datos y despliegues en la nube. Hoy aplico el mismo rigor del mantenimiento industrial a cada sitio y sistema web.',
-    estado: 'OPERATIVO',
+    estado: 'HOY',
   },
 ];
 

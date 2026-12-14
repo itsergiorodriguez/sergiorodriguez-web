@@ -5,14 +5,14 @@ import { PROYECTOS } from '../data/proyectos';
 <section class="section proyectos" id="misiones" aria-labelledby="misiones-title">
   <div class="wrap">
     <header class="section-header">
-      <p class="hud-kicker">01 // Misiones</p>
+      <p class="hud-kicker">01 // Proyectos</p>
       <h2 class="hud-display section-title" id="misiones-title">
-        <span class="sr-only">Casos de estudio</span>
-        <span aria-hidden="true" data-decode>Casos de estudio</span>
+        <span class="sr-only">Trabajos realizados</span>
+        <span aria-hidden="true" data-decode>Trabajos realizados</span>
       </h2>
       <p class="section-lead">
-        Proyectos construidos con código propio, enfocados en resolver necesidades concretas
-        de comunicación, velocidad y escalabilidad para clientes reales.
+        Páginas que diseñé y programé para clientes reales. Podés entrar y verlas
+        funcionando.
       </p>
     </header>
 
@@ -26,7 +26,7 @@ import { PROYECTOS } from '../data/proyectos';
                 <div class="mission__target-bar" aria-hidden="true">
                   <span class="mission__target-badge">
                     <span class="mission__target-dot" />
-                    OBJETIVO FIJADO // {proyecto.codigo}
+                    CAPTURA REAL
                   </span>
                   <span class="mission__status">{proyecto.estado}</span>
                 </div>
@@ -74,7 +74,7 @@ import { PROYECTOS } from '../data/proyectos';
                 </dl>
 
                 <div class="mission__stack-block">
-                  <span class="mission__stack-label">Stack aplicado</span>
+                  <span class="mission__stack-label">Tecnologías usadas</span>
                   <ul class="mission__stack" aria-label={`Tecnologías usadas en ${proyecto.nombre}`}>
                     {proyecto.stack.map((tech) => (
                       <li class="mission__chip">{tech}</li>
