@@ -107,43 +107,40 @@ export interface EtapaTrayectoria {
   estado: string;
 }
 
-// Orden narrativo: 1) +20 años técnico electromecánico, 2) pasión por la informática, 3) Full Stack en Henry
+// Tarjetas de "Sobre mí": cómo trabajo con cada cliente
 export const TRAYECTORIA: EtapaTrayectoria[] = [
   {
-    codigo: 'ETAPA 1',
-    periodo: '+20 años en industria',
-    titulo: 'Técnico electromecánico',
+    codigo: '01',
+    periodo: 'Antes de diseñar',
+    titulo: 'Te escucho primero',
     descripcion:
-      'Más de dos décadas en mantenimiento electromecánico de máquinas e instalaciones industriales, donde cada equipo tiene que seguir funcionando. Ahí aprendí a buscar la causa raíz antes de tocar una pieza y a construir soluciones que aguanten el uso diario.',
-    estado: 'EXPERIENCIA',
+      'Antes de dibujar una sola pantalla, entiendo tu negocio, a tus clientes y lo que necesitás mostrar.',
+    estado: 'ESCUCHAR',
   },
   {
-    codigo: 'ETAPA 2',
-    periodo: 'Transición técnica',
-    titulo: 'De las máquinas al código',
+    codigo: '02',
+    periodo: 'Durante el proyecto',
+    titulo: 'Hablás conmigo',
     descripcion:
-      'Entre máquinas, registros de turno y planillas de mantenimiento nació mi curiosidad por la informática. Empecé a crear mis propias herramientas digitales para el trabajo y a estudiar programación hasta convertir esa pasión en oficio.',
-    estado: 'TRANSICIÓN',
+      'Sin intermediarios ni vueltas: la misma persona que te escucha es la que diseña y programa tu página.',
+    estado: 'DIRECTO',
   },
   {
-    codigo: 'ETAPA 3',
-    periodo: 'Formación Full Stack',
-    titulo: 'Egresado de Henry',
+    codigo: '03',
+    periodo: 'Después de publicar',
+    titulo: 'Sigo disponible',
     descripcion:
-      'Consolidé esa base lógica como Full Stack Developer en Henry, integrando interfaces modernas, servidores, bases de datos y despliegues en la nube. Hoy aplico el mismo rigor del mantenimiento industrial a cada sitio y sistema web.',
-    estado: 'HOY',
+      'Tu página no queda sola. Estoy para cambios, mejoras y cualquier consulta que te surja.',
+    estado: 'RESPALDO',
   },
 ];
 
 export const TECNOLOGIAS_CINTA: string[] = [
-  'ASTRO',
-  'REACT',
-  'TYPESCRIPT',
-  'NODE.JS',
-  'POSTGRESQL',
-  'EXPRESS',
-  'HTML5 / CSS3',
-  'CLOUDFLARE PAGES',
-  'VITE',
-  'GIT',
+  'DISEÑO A MEDIDA',
+  'LISTA PARA EL CELULAR',
+  'APARECE EN GOOGLE',
+  'DOMINIO PROPIO',
+  'CARGA RÁPIDA',
+  'BOTÓN DE WHATSAPP',
+  'TRATO DIRECTO',
 ];

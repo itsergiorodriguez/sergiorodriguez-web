@@ -23,10 +23,10 @@ a negocios, profesionales y emprendedores.
 
 ## Sobre el proyecto
 
-Detrás de cada página hay un técnico. Llevo más de veinte años en la industria,
-manteniendo sistemas que no pueden fallar, y me formé como desarrollador Full Stack
-en Henry. Este sitio reúne las dos cosas: muestra trabajos terminados, con enlace a
-la página funcionando, y lleva directo al contacto por WhatsApp o email.
+Empecé como técnico en informática, con diez años de soporte a comercios, estudios
+jurídicos, fábricas y empresas de San Luis, y después pasé casi dieciocho años en la
+industria. Hoy me dedico al desarrollo web: este sitio muestra trabajos terminados, con
+enlace a la página funcionando, y lleva directo al contacto por WhatsApp o email.
 
 | Sección | Qué muestra |
 | --- | --- |
@@ -34,8 +34,9 @@ la página funcionando, y lleva directo al contacto por WhatsApp o email.
 | **Proyectos** | Trabajos terminados, con enlace al sitio en línea |
 | **Servicios** | Web personal · Web administrable · Sistema a medida |
 | **Proceso** | Relevamiento → Diseño → Desarrollo → Lanzamiento |
-| **Sobre mí** | Mi recorrido: técnico electromecánico, informática y Full Stack |
-| **Contacto** | WhatsApp y email |
+| **Sobre mí** | Quién soy y cómo trabajo con cada cliente |
+| **Preguntas** | Las dudas más comunes antes de arrancar |
+| **Contacto** | WhatsApp y email, más un botón flotante de WhatsApp |
 
 ## Tecnología
 
@@ -60,7 +61,7 @@ npm run build    # genera la versión final en la carpeta dist/
 src/
 ├─ config.ts            → nombre, WhatsApp, email y dominio
 ├─ data/proyectos.ts    → proyectos que se muestran
-├─ data/contenido.ts    → textos del proceso y la trayectoria
+├─ data/contenido.ts    → textos del proceso, tarjetas de Sobre mí y cinta
 └─ components/          → una sección por archivo (Hero, Servicios, Contacto…)
 public/
 └─ proyectos/           → capturas de los proyectos

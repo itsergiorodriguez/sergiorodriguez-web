@@ -1,0 +1,82 @@
+---
+import { getWhatsappUrl } from '../config';
+---
+
+<!-- Botón flotante de WhatsApp: siempre visible abajo a la derecha -->
+<a
+  class="wa-float"
+  href={getWhatsappUrl()}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escribime por WhatsApp"
+>
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M16.04 3C9.4 3 4 8.33 4 14.9c0 2.3.67 4.45 1.83 6.27L4 29l8.06-1.8a12.2 12.2 0 0 0 3.98.66C22.68 27.86 28 22.53 28 15.96 28 9.33 22.68 3 16.04 3Zm0 22.6c-1.3 0-2.58-.23-3.78-.69l-.54-.2-4.78 1.07 1.08-4.55-.33-.53a9.86 9.86 0 0 1-1.6-5.4c0-5.37 4.45-9.74 9.95-9.74 5.43 0 9.82 4.4 9.82 9.96 0 5.6-4.4 10.08-9.82 10.08Zm5.46-7.3c-.3-.15-1.77-.86-2.05-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.78-1.49-1.75-1.66-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.38-.27.3-1.04 1.01-1.04 2.46 0 1.45 1.06 2.85 1.21 3.05.15.2 2.09 3.18 5.06 4.46.7.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"
+    />
+  </svg>
+  <span class="wa-float__label">¿Hablamos?</span>
+</a>
+
+<style>
+  .wa-float {
+    position: fixed;
+    right: clamp(1rem, 3vw, 1.75rem);
+    bottom: clamp(1rem, 3vw, 1.75rem);
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 60px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background-color: #25d366;
+    color: #fff;
+    text-decoration: none;
+    font: 600 0.9375rem/1 var(--font-body);
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+    transition:
+      transform 220ms var(--ease-out),
+      background-color 200ms var(--ease-out);
+    animation: wa-in 600ms var(--ease-out) 1.2s both;
+  }
+
+  .wa-float__label {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 300ms var(--ease-out);
+  }
+
+  .wa-float:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .wa-float:hover {
+      transform: translateY(-3px);
+      background-color: #1ebe5b;
+    }
+
+    .wa-float:hover .wa-float__label {
+      max-width: 8rem;
+      padding-right: 4px;
+    }
+  }
+
+  @keyframes wa-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.8);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wa-float {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>

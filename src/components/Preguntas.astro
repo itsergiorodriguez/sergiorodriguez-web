@@ -1,0 +1,164 @@
+---
+import { getWhatsappUrl } from '../config';
+
+// Preguntas frecuentes: editá preguntas y respuestas acá.
+const PREGUNTAS = [
+  {
+    p: '¿Cuánto cuesta una página?',
+    r: 'Depende de lo que necesites: no es lo mismo una web personal que un sistema a medida. Contame tu idea y te paso un presupuesto claro, sin compromiso.',
+  },
+  {
+    p: '¿Cuánto tarda en estar lista?',
+    r: 'Depende del tamaño del proyecto. Antes de empezar te doy un plazo concreto, y durante el desarrollo vas viendo los avances en un enlace de prueba.',
+  },
+  {
+    p: '¿Qué necesito tener para empezar?',
+    r: 'Con tener claro qué querés mostrar alcanza. Si tenés logo, fotos o textos, los usamos; si no, te ayudo a armarlos.',
+  },
+  {
+    p: '¿Necesito un dominio propio?',
+    r: 'Es lo recomendable, porque da seriedad (por ejemplo, tunegocio.com.ar). Si no lo tenés, te guío para registrarlo y lo dejo conectado a tu página.',
+  },
+  {
+    p: '¿Voy a poder actualizarla yo?',
+    r: 'Si vas a cambiar contenido seguido, como precios, productos o novedades, la web administrable incluye un panel simple para que lo hagas vos.',
+  },
+  {
+    p: '¿Qué pasa después de que se publica?',
+    r: 'Sigo disponible para cambios, mejoras y consultas. Tu página no queda sola.',
+  },
+];
+---
+
+<section class="section preguntas" id="preguntas" aria-labelledby="preguntas-title">
+  <div class="wrap">
+    <header class="section-header">
+      <p class="hud-kicker">05 // Preguntas</p>
+      <h2 class="hud-display section-title" id="preguntas-title">
+        <span class="sr-only">Preguntas frecuentes</span>
+        <span aria-hidden="true" data-decode>Preguntas frecuentes</span>
+      </h2>
+      <p class="section-lead">
+        Lo que la mayoría me consulta antes de arrancar. Si tu duda no está acá, escribime.
+      </p>
+    </header>
+
+    <div class="faq">
+      {
+        PREGUNTAS.map((item) => (
+          <details class="faq__item">
+            <summary class="faq__q">
+              <span>{item.p}</span>
+              <span class="faq__icon" aria-hidden="true" />
+            </summary>
+            <p class="faq__a">{item.r}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <a class="faq__cta" href={getWhatsappUrl('Hola Sergio, tengo una consulta sobre una página web.')} target="_blank" rel="noopener noreferrer">
+      Tengo otra pregunta <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    max-width: 860px;
+  }
+
+  .faq__item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color 200ms var(--ease-out);
+  }
+
+  .faq__item[open] {
+    border-color: var(--accent-border);
+  }
+
+  .faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.125rem 1.375rem;
+    cursor: pointer;
+    list-style: none;
+    font: 600 1.0625rem/1.4 var(--font-body);
+    color: var(--ink);
+  }
+
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__q:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .faq__icon {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 14px;
+    height: 2px;
+    background-color: var(--accent);
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .faq__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .faq__item[open] .faq__icon::after {
+    transform: rotate(0deg);
+  }
+
+  .faq__a {
+    margin: 0;
+    padding: 0 1.375rem 1.25rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 68ch;
+  }
+
+  .faq__cta {
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    font: 500 0.9375rem/1 var(--font-mono);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .faq__cta span {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .faq__item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .faq__cta:hover span {
+      transform: translateX(4px);
+    }
+  }
+</style>
