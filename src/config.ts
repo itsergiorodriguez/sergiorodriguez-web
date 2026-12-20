@@ -12,13 +12,13 @@ export const SITE = {
   descripcion:
     'Desarrollo sitios web profesionales, plataformas administrables y sistemas a medida. Ingeniería frontend y backend orientada a resultados reales para tu negocio.',
 
-  // Contacto (TODO: completar LinkedIn y dominio definitivo cuando estén disponibles)
+  // Contacto (TODO: completar LinkedIn si querés mostrarlo)
   whatsapp: '5492657620824',
   whatsappMensaje:
     'Hola Sergio, vi tu portfolio y quiero consultarte por un desarrollo web.',
   email: 'it.sergiorodriguez@gmail.com',
   linkedin: '', // TODO: agregar URL de LinkedIn si querés mostrar el enlace
-  dominio: 'https://sergiorodriguez-web.it-sergiorodriguez.workers.dev', // TODO: reemplazar por dominio final en Cloudflare Pages
+  dominio: 'https://smr-dev.com.ar', // Dominio propio registrado en NIC Argentina
 } as const;
 
 export function getWhatsappUrl(mensajePersonalizado?: string): string {

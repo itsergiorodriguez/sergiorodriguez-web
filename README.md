@@ -15,7 +15,7 @@ a negocios, profesionales y emprendedores.
 [![Node](https://img.shields.io/badge/Node.js-22+-0d0f0e?style=for-the-badge&logo=nodedotjs&logoColor=d4ff3a)](https://nodejs.org)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Workers-0d0f0e?style=for-the-badge&logo=cloudflareworkers&logoColor=d4ff3a)](https://workers.cloudflare.com)
 
-[**Ver el sitio →**](https://sergiorodriguez-web.it-sergiorodriguez.workers.dev)
+[**Ver el sitio →**](https://smr-dev.com.ar)
 
 </div>
 
