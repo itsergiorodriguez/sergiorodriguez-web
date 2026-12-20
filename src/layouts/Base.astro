@@ -20,6 +20,9 @@ const { title = SITE.titulo, description = SITE.descripcion } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={SITE.dominio + '/'} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:url" content={SITE.dominio + '/'} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

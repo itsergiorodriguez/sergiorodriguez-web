@@ -8,9 +8,9 @@ export const SITE = {
   rolCorto: 'Full Stack Dev',
   rol: 'Full Stack Developer',
   ciudad: 'Villa Mercedes, San Luis',
-  titulo: 'Sergio M. Rodríguez · Full Stack Developer',
+  titulo: 'Páginas web en Villa Mercedes, San Luis · Sergio M. Rodríguez',
   descripcion:
-    'Desarrollo sitios web profesionales, plataformas administrables y sistemas a medida. Ingeniería frontend y backend orientada a resultados reales para tu negocio.',
+    'Diseño y desarrollo de páginas web en Villa Mercedes, San Luis: sitios rápidos, listos para el celular y con trato directo. Webs personales, administrables y sistemas a medida.',
 
   // Contacto (TODO: completar LinkedIn si querés mostrarlo)
   whatsapp: '5492657620824',
