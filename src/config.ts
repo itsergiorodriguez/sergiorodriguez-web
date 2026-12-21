@@ -5,19 +5,19 @@ export const SITE = {
   nombrePublico: 'Sergio M. Rodríguez',
   nombreCompleto: 'Sergio Martín Rodríguez',
   iniciales: 'SMR',
-  rolCorto: 'Full Stack Dev',
-  rol: 'Full Stack Developer',
+  rolCorto: 'Desarrollo web',
+  rol: 'Desarrollador web',
   ciudad: 'Villa Mercedes, San Luis',
   titulo: 'Páginas web en Villa Mercedes, San Luis · Sergio M. Rodríguez',
   descripcion:
     'Diseño y desarrollo de páginas web en Villa Mercedes, San Luis: sitios rápidos, listos para el celular y con trato directo. Webs personales, administrables y sistemas a medida.',
 
-  // Contacto (TODO: completar LinkedIn si querés mostrarlo)
+  // Contacto
   whatsapp: '5492657620824',
   whatsappMensaje:
     'Hola Sergio, vi tu portfolio y quiero consultarte por un desarrollo web.',
   email: 'it.sergiorodriguez@gmail.com',
-  linkedin: '', // TODO: agregar URL de LinkedIn si querés mostrar el enlace
+  linkedin: '', // Opcional: si cargás la URL de LinkedIn, aparece en Contacto
   dominio: 'https://smr-dev.com.ar', // Dominio propio registrado en NIC Argentina
 } as const;
 

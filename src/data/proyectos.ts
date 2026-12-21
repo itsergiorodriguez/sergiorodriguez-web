@@ -14,6 +14,7 @@ export interface Proyecto {
   url: string;
   urlEtiqueta: string;
   imagen: string;
+  imagenSrcset?: string;
   imagenAlt: string;
   imagenAncho: number;
   imagenAlto: number;
@@ -38,6 +39,8 @@ export const PROYECTOS: Proyecto[] = [
     url: 'https://instituto-origenes-web.vercel.app/',
     urlEtiqueta: 'Ver sitio en vivo',
     imagen: '/proyectos/origenes.webp',
+    imagenSrcset:
+      '/proyectos/origenes-800.webp 800w, /proyectos/origenes-1200.webp 1200w, /proyectos/origenes.webp 1600w',
     imagenAlt: 'Captura de la página de inicio del sitio web de Instituto Orígenes',
     imagenAncho: 1600,
     imagenAlto: 1000,

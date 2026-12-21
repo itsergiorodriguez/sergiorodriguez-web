@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, getWhatsappUrl } from '../config';
+---
+
+<Base title={`Página no encontrada · ${SITE.nombrePublico}`} noindex>
+  <main class="nf" id="contenido-principal">
+    <a class="nf__brand" href="/">
+      <span class="nf__mark" aria-hidden="true">{SITE.iniciales}</span>
+      <span>{SITE.nombrePublico}</span>
+    </a>
+
+    <div class="nf__body">
+      <p class="hud-kicker">Error 404</p>
+      <h1 class="hud-display nf__title">
+        Esta página<br /><span class="nf__outline">no existe</span>
+      </h1>
+      <p class="nf__text">
+        Puede que la dirección esté mal escrita o que la página se haya movido. Volvé al
+        inicio o escribime y te ayudo.
+      </p>
+      <div class="nf__actions">
+        <a class="btn btn--primary" href="/">Volver al inicio</a>
+        <a class="btn btn--secondary" href={getWhatsappUrl()} target="_blank" rel="noopener noreferrer">
+          Escribime por WhatsApp
+        </a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter, 1.5rem);
+    max-width: var(--container, 1240px);
+    margin: 0 auto;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .nf__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .nf__mark {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent);
+    color: var(--bg);
+    font: 700 0.8125rem/1 var(--font-mono);
+  }
+
+  .nf__body {
+    margin-block: auto;
+    display: grid;
+    gap: 1.25rem;
+    max-width: 640px;
+  }
+
+  .nf__title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 0.95;
+  }
+
+  .nf__outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent);
+  }
+
+  .nf__text {
+    color: var(--muted);
+    font-size: 1.0625rem;
+    max-width: 48ch;
+  }
+
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: 0.5rem;
+  }
+</style>

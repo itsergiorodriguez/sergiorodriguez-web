@@ -37,6 +37,8 @@ import { PROYECTOS } from '../data/proyectos';
                     <div class="laptop__screen">
                       <img
                         src={proyecto.imagen}
+                        srcset={proyecto.imagenSrcset}
+                        sizes="(min-width: 980px) 560px, 92vw"
                         alt={proyecto.imagenAlt}
                         width={proyecto.imagenAncho}
                         height={proyecto.imagenAlto}

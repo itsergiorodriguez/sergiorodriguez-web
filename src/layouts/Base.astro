@@ -8,9 +8,10 @@ import { SITE } from '../config';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title = SITE.titulo, description = SITE.descripcion } = Astro.props;
+const { title = SITE.titulo, description = SITE.descripcion, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,15 +21,22 @@ const { title = SITE.titulo, description = SITE.descripcion } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={SITE.dominio + '/'} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={SITE.dominio + '/'} />}
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:url" content={SITE.dominio + '/'} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={SITE.nombrePublico} />
+    <meta property="og:image" content={SITE.dominio + '/og-image.png'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sergio M. Rodríguez · Tu página web, calibrada como una máquina" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0d0f0e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
