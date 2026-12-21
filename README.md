@@ -4,7 +4,7 @@
 
 # Sergio M. Rodríguez · Desarrollo web
 
-**Tu página web, calibrada como una máquina.**
+**Páginas web que trabajan para tu negocio.**
 
 Sitio para presentar mis proyectos y ofrecer desarrollo web a medida
 a negocios, profesionales y emprendedores.
